@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -187,8 +188,25 @@ namespace DandyDino.Elements
 
         public Rect GetPopupWindowPosition(Vector2 windowSize)
         {
-            Vector2 mousePosition = GUIUtility.GUIToScreenPoint(UnityEngine.Event.current.mousePosition);
+            Vector2 mousePosition = GetMouseScreenPosition();
             return new Rect(mousePosition.x - windowSize.x / 2, mousePosition.y - windowSize.y / 2, windowSize.x, windowSize.y);
+        }
+
+        /// <summary>Works outside OnGUI too: Unity 7 runs shortcuts without a current event.</summary>
+        public Vector2 GetMouseScreenPosition()
+        {
+            if (Event.current != null)
+            {
+                return GUIUtility.GUIToScreenPoint(Event.current.mousePosition);
+            }
+
+            MethodInfo getMousePosition = typeof(Editor).GetMethod("GetCurrentMousePosition", BindingFlags.NonPublic | BindingFlags.Static);
+            if (getMousePosition != null)
+            {
+                return (Vector2)getMousePosition.Invoke(null, null);
+            }
+
+            return EditorGUIUtility.GetMainWindowPosition().center;
         }
 
         public void PopupWindowCloseState(EditorWindow window)
