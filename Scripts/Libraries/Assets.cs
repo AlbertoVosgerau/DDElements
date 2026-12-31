@@ -19,8 +19,7 @@ namespace DandyDino.Elements
         {
             instance = null;
             
-            Type type = AppDomain.CurrentDomain
-                .GetAssemblies()
+            Type type = ReflectionUtilities.GetLoadedAssemblies()
                 .SelectMany(assembly => assembly.GetTypes())
                 .FirstOrDefault(t => t.Name == typeName || t.FullName == typeName);
 

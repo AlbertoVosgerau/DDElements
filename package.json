@@ -1,6 +1,6 @@
 {
   "name": "com.dandydino.elements",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "displayName": "Dandy Dino Elements",
   "description": "Unity Inspector and Windows Utilities for Editor - Build UI inspired in Flutter",
   "unity": "6000.0",

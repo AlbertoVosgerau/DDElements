@@ -89,12 +89,22 @@ namespace DandyDino.Elements
             return newObj as T;
         }
         
+        // On Unity 7 the AppDomain also lists assemblies from before the last recompile
+        internal static IReadOnlyList<Assembly> GetLoadedAssemblies()
+        {
+#if UNITY_6000_5_OR_NEWER
+            return UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies();
+#else
+            return AppDomain.CurrentDomain.GetAssemblies();
+#endif
+        }
+
         public List<Type> GetAllConcreteImplementations<T>()
         {
             Type baseType = typeof(T);
             List<Type> implementations = new List<Type>();
             
-            foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+            foreach (Assembly assembly in GetLoadedAssemblies())
             {
                 try
                 {
